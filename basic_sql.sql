@@ -1,4 +1,4 @@
-﻿--Student ID 67040249122	
+--Student ID 67040249122	
 --Student Name Ratthaphoom Dongyasopha
 
 -- *********แบบฝึกหัด Basic Query #1 ***************
@@ -67,10 +67,21 @@ group by CategoryID
 
 /*14. แสดงรหัสประเภทสินค้าและจำนวนรายการสินค้าในแต่ละประเภท 
 เฉพาะประเภทสินค้าที่มีรายการสินค้าอยู่ในประเภทนั้น 10 รายการขึ้นไป */
-
+select CategoryID, COUNT(*) as num
+from Products
+where UnitsInStock >= 10
+group by CategoryID
 
 --15. แสดงชื่อประเทศและจำนวนลูกค้าที่อยู่ในแต่ละประเทศ เฉพาะประเทศที่มีลูกค้าไม่ถึง 5 ราย
+select Country, COUNT(*) as num
+from Customers
+group by Country
+having COUNT(*) < 5
 
 /*16. แสดงรหัสใบสั่งซื้อและยอดสั่งซื้อรวมในแต่ละใบสั่งซื้อ เฉพาะใบสั่งซื้อที่มียอดสั่งซื้อรวมเกิน $10000
 จัดเรียงข้อมูลตามยอดสั่งซื้อรวมจากมากไปหาน้อย */
-
+select OrderID, sum(OrderID) as total
+from [Order Details]
+group by OrderID
+having sum(OrderID) > 10000
+order by total DESC
